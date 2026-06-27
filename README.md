@@ -1,6 +1,6 @@
-# 🛒 ShopKart — Django E-Commerce Platform
+# 🛒 AmazonClone — Django E-Commerce Platform
 
-A full-featured e-commerce web application built with **Django**, inspired by Amazon's core shopping experience. Built as a learning/portfolio project demonstrating full-stack web development with Python.
+A full-featured e-commerce web application built with Django, inspired by Amazon's core shopping experience. Built as a learning/portfolio project demonstrating full-stack web development with Python.
 
 > ⚠️ This is an educational project, not affiliated with Amazon in any way.
 
