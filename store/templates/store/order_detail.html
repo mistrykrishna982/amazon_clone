@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} - ShopKart{% endblock %}
+
+{% block content %}
+<h3>Order #{{ order.id }}</h3>
+<p>Status: <span class="badge bg-info text-dark">{{ order.get_status_display }}</span></p>
+<p>Placed on: {{ order.created_at|date:"d M Y, H:i" }}</p>
+
+<h5 class="mt-4">Shipping Address</h5>
+<p>{{ order.full_name }}<br>
+{{ order.address }}, {{ order.city }} - {{ order.postal_code }}<br>
+Phone: {{ order.phone }}</p>
+
+<h5 class="mt-4">Items</h5>
+<table class="table">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+    <tbody>
+        {% for item in order.items.all %}
+        <tr>
+            <td>{{ item.product.name|default:"Product removed" }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h5 class="text-end">Total: ₹{{ order.total_price }}</h5>
+
+{% if order.status == 'pending' %}
+    <a href="{% url 'payment' order.id %}" class="btn btn-warning">Complete Payment</a>
+{% endif %}
+{% endblock %}

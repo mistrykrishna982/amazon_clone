@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed - ShopKart{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h2 class="text-success mb-3">✅ Payment Successful!</h2>
+    <p class="lead">Your order #{{ order.id }} has been placed.</p>
+    <p>We'll deliver it to: {{ order.address }}, {{ order.city }} - {{ order.postal_code }}</p>
+    <a href="{% url 'order_detail' order.id %}" class="btn btn-warning mt-3">View Order Details</a>
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary mt-3">Continue Shopping</a>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - ShopKart{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid border rounded p-3" alt="{{ product.name }}">
+        {% else %}
+            <img src="https://via.placeholder.com/400x300?text=No+Image" class="img-fluid border rounded p-3" alt="No image">
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <h2>{{ product.name }}</h2>
+        <p class="text-muted">Category: <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></p>
+        <h3 class="price-tag">₹{{ product.price }}</h3>
+
+        {% if product.in_stock %}
+            <span class="badge bg-success mb-3">In Stock ({{ product.stock }} available)</span>
+        {% else %}
+            <span class="badge bg-danger mb-3">Out of Stock</span>
+        {% endif %}
+
+        <p>{{ product.description|default:"No description available." }}</p>
+
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-warning btn-lg" {% if not product.in_stock %}disabled{% endif %}>
+                Add to Cart
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if related %}
+    <hr class="my-5">
+    <h4>Related Products</h4>
+    <div class="row g-4">
+        {% for p in related %}
+            <div class="col-md-3">
+                <div class="card h-100 product-card">
+                    <a href="{{ p.get_absolute_url }}">
+                        {% if p.image %}
+                            <img src="{{ p.image.url }}" class="card-img-top p-3">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top p-3">
+                        {% endif %}
+                    </a>
+                    <div class="card-body">
+                        <h6><a href="{{ p.get_absolute_url }}" class="text-decoration-none text-dark">{{ p.name|truncatechars:40 }}</a></h6>
+                        <p class="price-tag">₹{{ p.price }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}
